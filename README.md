@@ -117,7 +117,9 @@ First inference boot downloads Hugging Face weights (can take several minutes).
 
 ### Local services
 
-Postgres + Redis via Compose, apps on the host (root `.env` is loaded automatically):
+Postgres 18 + Redis 8 via Compose, apps on the host (root `.env` is loaded automatically).
+Coming from the older Postgres 16 setup? Run `scripts/migrate-postgres-18.sh infra/docker-compose.yml`
+once (Git Bash/WSL) to carry your data over, or just start fresh: the trader recreates its tables.
 
 ```powershell
 # infra

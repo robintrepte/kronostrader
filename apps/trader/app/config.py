@@ -36,7 +36,7 @@ class Settings(BaseSettings):
     )
     trade_interval_seconds: int = 60
     bar_timeframe: str = "1Hour"
-    lookback_bars: int = 400
+    lookback_bars: int = 512
     pred_len: int = 48
     dry_run: bool = True
     strategy: str = "strict_forecast"

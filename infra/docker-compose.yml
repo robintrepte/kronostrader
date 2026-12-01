@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-kronos}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kronos}
@@ -8,7 +8,9 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      # PG18 image keeps data in /var/lib/postgresql/18/docker; mount the parent.
+      # New volume name: a PG16 data dir can't be opened by 18 (see scripts/migrate-postgres-18.sh).
+      - postgres18_data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kronos}"]
       interval: 5s
@@ -91,5 +93,5 @@ services:
       - trader
 
 volumes:
-  postgres_data:
+  postgres18_data:
   hf_cache:

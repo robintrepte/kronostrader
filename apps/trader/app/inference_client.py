@@ -28,8 +28,10 @@ async def request_forecast(
         }
         for c in candles[- settings.lookback_bars :]
     ]
-    # Cap at 512
-    bars = bars[-512:]
+    # 2048 = largest Kronos window (mini) and the /predict schema limit. The
+    # inference service trims further to the loaded model's native context
+    # (small/base: 512), so sending more than the model uses is harmless.
+    bars = bars[-2048:]
 
     payload = {
         "symbol": symbol,
