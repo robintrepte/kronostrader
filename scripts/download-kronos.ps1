@@ -1,6 +1,6 @@
 # Download Kronos weights with PowerShell (more reliable than Python HF client on some Windows networks).
 param(
-  [ValidateSet("base", "small")]
+  [ValidateSet("base", "small", "mini")]
   [string]$Model = "base"
 )
 
@@ -16,15 +16,17 @@ function Get-HfFile($Repo, $File, $Dest) {
   Write-Host "  -> $Dest"
 }
 
-$tokDir = Join-Path $Out "Kronos-Tokenizer-base"
+# Kronos-mini pairs with the 2k tokenizer; small/base share Tokenizer-base
+$tokName = if ($Model -eq "mini") { "Kronos-Tokenizer-2k" } else { "Kronos-Tokenizer-base" }
+$tokDir = Join-Path $Out $tokName
 $modelDir = Join-Path $Out "Kronos-$Model"
 New-Item -ItemType Directory -Force -Path $tokDir, $modelDir | Out-Null
 
 # Configs (also vendored under apps/inference/configs)
-Copy-Item (Join-Path $Root "apps\inference\configs\NeoQuasar_Kronos-Tokenizer-base.json") (Join-Path $tokDir "config.json") -Force
+Copy-Item (Join-Path $Root "apps\inference\configs\NeoQuasar_$tokName.json") (Join-Path $tokDir "config.json") -Force
 Copy-Item (Join-Path $Root "apps\inference\configs\NeoQuasar_Kronos-$Model.json") (Join-Path $modelDir "config.json") -Force
 
-Get-HfFile "NeoQuasar/Kronos-Tokenizer-base" "model.safetensors" (Join-Path $tokDir "model.safetensors")
+Get-HfFile "NeoQuasar/$tokName" "model.safetensors" (Join-Path $tokDir "model.safetensors")
 Get-HfFile "NeoQuasar/Kronos-$Model" "model.safetensors" (Join-Path $modelDir "model.safetensors")
 
 Write-Host ""

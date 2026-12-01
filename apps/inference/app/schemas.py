@@ -18,7 +18,7 @@ class OhlcvBar(BaseModel):
 
 class PredictRequest(BaseModel):
     symbol: str = Field(..., min_length=1)
-    bars: list[OhlcvBar] = Field(..., min_length=2, max_length=512)
+    bars: list[OhlcvBar] = Field(..., min_length=2, max_length=2048)
     pred_len: int = Field(24, ge=1, le=512)
     pred_timestamps: Optional[list[datetime]] = None
     temperature: float = Field(1.0, alias="T", ge=0.0)

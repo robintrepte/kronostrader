@@ -16,7 +16,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     ports:
       - "6379:6379"
     healthcheck:
@@ -33,7 +33,7 @@ services:
       - ../.env
     environment:
       KRONOS_MODEL_SIZE: ${KRONOS_MODEL_SIZE:-small}
-      MAX_CONTEXT: ${MAX_CONTEXT:-512}
+      MAX_CONTEXT: ${MAX_CONTEXT:-0}
       USE_GPU: ${USE_GPU:-false}
     ports:
       - "8000:8000"

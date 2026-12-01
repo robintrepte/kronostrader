@@ -15,12 +15,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
   <img src="https://img.shields.io/badge/FastAPI-inference-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Alpaca-stocks_%2B_crypto-FFD700?style=flat-square&labelColor=111" alt="Alpaca" />
   <img src="https://img.shields.io/badge/Kronos-foundation_model-d4a54a?style=flat-square&labelColor=0B0E14" alt="Kronos" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
 </p>
 
 ---
@@ -157,6 +157,8 @@ See [`.env.example`](.env.example). Important knobs:
 | `DRY_RUN` | `true` | Compute signals; do not submit orders |
 | `MOCK_MARKET_DATA` | `false` | Synthetic bars (no Alpaca keys) |
 | `KRONOS_MODEL_SIZE` | `base` | `mini` / `small` / `base` |
+| `MAX_CONTEXT` | `0` | Lookback bars; `0` = model's native window (mini 2048, small/base 512) |
+| `USE_GPU` | `false` | Use CUDA (or Apple MPS) when available, else falls back to CPU |
 | `STRATEGY` | `strict_forecast` | or legacy `forecast_momentum` |
 | `SAMPLE_COUNT` | `4` | Kronos samples → confidence bands |
 | `TOP_K_ENTRIES` | `3` | Max new buys per loop cycle |

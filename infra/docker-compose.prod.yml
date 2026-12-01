@@ -15,7 +15,7 @@ services:
       retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     volumes:
       - redis_data:/data
@@ -34,7 +34,7 @@ services:
       - ../.env
     environment:
       KRONOS_MODEL_SIZE: ${KRONOS_MODEL_SIZE:-small}
-      MAX_CONTEXT: ${MAX_CONTEXT:-512}
+      MAX_CONTEXT: ${MAX_CONTEXT:-0}
       USE_GPU: ${USE_GPU:-false}
     volumes:
       - hf_cache:/cache/huggingface
@@ -83,7 +83,7 @@ services:
       - trader
 
   nginx:
-    image: nginx:1.27-alpine
+    image: nginx:1.30-alpine
     restart: unless-stopped
     ports:
       - "80:80"

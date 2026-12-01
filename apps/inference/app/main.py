@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 
 from app.config import get_settings
@@ -28,7 +29,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
             model_id=settings.model_id,
             tokenizer_id=settings.tokenizer_id,
             device=settings.device,
-            max_context=settings.max_context,
+            max_context=settings.effective_max_context,
         )
     except Exception:
         logger.exception("Failed to load Kronos model at startup")
@@ -59,7 +60,7 @@ async def health() -> HealthResponse:
         device=device,
         loaded=engine.loaded,
         uptime_seconds=round(time.time() - STARTED_AT, 2),
-        max_context=engine.max_context or settings.max_context,
+        max_context=engine.max_context or settings.effective_max_context,
         hardware=collect_hardware(device),
     )
 
@@ -81,7 +82,10 @@ async def predict(req: PredictRequest, request: Request) -> PredictResponse:
     try:
         bars = [b.model_dump() for b in req.bars]
         pred_ts = req.pred_timestamps
-        forecast = engine.predict(
+        # Kronos inference is CPU/GPU-bound; keep it off the event loop so
+        # /health and other requests stay responsive while a forecast runs.
+        forecast = await run_in_threadpool(
+            engine.predict,
             bars=bars,
             pred_len=req.pred_len,
             pred_timestamps=pred_ts,

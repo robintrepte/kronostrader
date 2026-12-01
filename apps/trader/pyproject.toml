@@ -2,5 +2,5 @@
 name = "kronos-trader"
 version = "0.1.0"
 description = "Kronos trading worker with Alpaca paper trading"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = []

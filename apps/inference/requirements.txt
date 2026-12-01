@@ -1,15 +1,20 @@
-fastapi
-uvicorn[standard]
-pydantic
-pydantic-settings
-httpx
-numpy
-# Kronos upstream pins pandas==2.2.2; 2.2.3+ ships Python 3.13 wheels (2.2.2 forces a broken source build on Windows).
-pandas>=2.2.3,<2.3
-torch>=2.0.0
-einops==0.8.1
-huggingface_hub==0.33.1
-matplotlib>=3.9.3,<3.11
-tqdm==4.67.1
-safetensors==0.6.2
-psutil>=5.9.0
+# Kronos inference service — Python 3.12+ (Docker image: 3.14)
+# Floors track the latest stable releases; caps guard against unreviewed majors.
+fastapi>=0.165.0,<1
+uvicorn[standard]>=0.55.0,<1
+pydantic>=2.14.4,<3
+pydantic-settings>=2.16.3,<3
+httpx>=0.29.0,<1
+certifi>=2026.11.20
+psutil>=7.2.2,<8
+
+# Kronos model runtime. Upstream (vendor/kronos/requirements.txt) still pins
+# 2025-era versions (pandas==2.2.2, huggingface_hub==0.33.1); the model code is
+# verified against these newer releases (mini/small load + predict + predict_batch).
+numpy>=2.5.5,<3
+pandas>=3.1.2,<4
+torch>=2.15.0,<3
+einops>=0.8.2,<1
+huggingface_hub>=2.5.0,<3
+safetensors>=0.8.0,<1
+tqdm>=4.70.1,<5

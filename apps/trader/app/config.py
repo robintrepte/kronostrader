@@ -5,10 +5,13 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-_ROOT_ENV = Path(__file__).resolve().parents[3] / ".env"
-_LOCAL_ENV = Path(__file__).resolve().parents[1] / ".env"
+# Repo root .env (…/kronostrader/.env), then app-local override. In Docker the
+# app lives at /app/app/config.py, so the repo-root parent may not exist.
+_PARENTS = Path(__file__).resolve().parents
+_ROOT_ENV = _PARENTS[3] / ".env" if len(_PARENTS) > 3 else None
+_LOCAL_ENV = _PARENTS[1] / ".env"
 _ENV_FILES = tuple(
-    str(p) for p in (_ROOT_ENV, _LOCAL_ENV) if p.is_file()
+    str(p) for p in (_ROOT_ENV, _LOCAL_ENV) if p is not None and p.is_file()
 ) or (".env",)
 
 

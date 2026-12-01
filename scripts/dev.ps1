@@ -10,7 +10,7 @@ $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
 function Get-PythonLauncher {
-  foreach ($ver in @("3.12", "3.11", "3.13", "3.10")) {
+  foreach ($ver in @("3.14", "3.13", "3.12")) {
     try {
       $p = & py "-$ver" -c "import sys; print(sys.executable)" 2>$null
       if ($LASTEXITCODE -eq 0 -and $p) {
@@ -88,7 +88,7 @@ switch ($Target) {
     & $py run.py
   }
   "dashboard" {
-    npx pnpm@11.18.0 --filter @kronos/dashboard dev
+    npx pnpm@12.25.1 --filter @kronos/dashboard dev
   }
   "all" {
     Write-Host "Kronos local run - open THREE terminals:"

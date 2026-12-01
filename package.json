@@ -1,7 +1,7 @@
 {
   "name": "kronostrader",
   "private": true,
-  "packageManager": "pnpm@11.18.0",
+  "packageManager": "pnpm@12.25.1",
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
@@ -10,8 +10,11 @@
     "dev:infra": "docker compose -f infra/docker-compose.yml --env-file .env up postgres redis -d"
   },
   "devDependencies": {
-    "turbo": "^2.10.8",
-    "typescript": "^5.9.2",
-    "ws": "^8.21.3"
+    "turbo": "^2.11.13",
+    "typescript": "^6.0.3",
+    "ws": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }
