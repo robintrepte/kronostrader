@@ -22,13 +22,6 @@
 #      curl https://YOUR_DOMAIN/health
 #      open https://YOUR_DOMAIN
 #
-# Upgrading an existing server from Postgres 16 → 18 (one time):
-#      git pull && git submodule update --init
-#      scripts/migrate-postgres-18.sh            # dumps pg16 volume, restores into pg18
-#      docker compose -f infra/docker-compose.prod.yml --env-file .env up -d --build
-#    The old volume (infra_postgres_data) and a .dump file are kept as backup;
-#    remove the volume once the desk looks right: docker volume rm infra_postgres_data
-#
 # Security:
 # - Inference (:8000) stays on the Docker network only — nginx does not proxy it.
 # - Never commit .env. Rotate Alpaca keys if leaked.
